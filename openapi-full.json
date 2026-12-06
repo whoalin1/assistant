@@ -175,7 +175,8 @@
                     "summary",
                     "is_remembered",
                     "is_summary_up_to_date",
-                    "assignment_id"
+                    "assignment_id",
+                    "chat_mode"
                 ],
                 "properties": {
                     "id": {
@@ -215,6 +216,10 @@
                     "assignment_id": {
                         "type": "integer",
                         "format": "int64",
+                        "nullable": true
+                    },
+                    "chat_mode": {
+                        "type": "string",
                         "nullable": true
                     }
                 }
@@ -4881,6 +4886,12 @@
                                         "nullable": true,
                                         "default": null,
                                         "description": "The session title"
+                                    },
+                                    "chat_mode": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "default": null,
+                                        "description": "The mode of the session: \"agent\" to answer with the Context Agent, \"chat\" to answer with the chat model, null for the default"
                                     }
                                 }
                             }
@@ -4912,6 +4923,24 @@
                                     "properties": {
                                         "session": {
                                             "$ref": "#/components/schemas/ChatSession"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Unknown chat mode",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
                                         }
                                     }
                                 }
@@ -5266,6 +5295,12 @@
                                         "nullable": true,
                                         "default": null,
                                         "description": "The new is_remembered status: Whether to remember the insights from this chat session across all chat session"
+                                    },
+                                    "chat_mode": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "default": null,
+                                        "description": "The new mode of the session: \"agent\" to answer with the Context Agent, \"chat\" to answer with the chat model"
                                     }
                                 }
                             }
@@ -5301,6 +5336,24 @@
                             "application/json": {
                                 "schema": {
                                     "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Unknown chat mode",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -5533,6 +5586,12 @@
                                         "nullable": true,
                                         "default": null,
                                         "description": "The session title"
+                                    },
+                                    "chat_mode": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "default": null,
+                                        "description": "The mode of the session: \"agent\" to answer with the Context Agent, \"chat\" to answer with the chat model, null for the default"
                                     }
                                 }
                             }
@@ -5564,6 +5623,24 @@
                                     "properties": {
                                         "session": {
                                             "$ref": "#/components/schemas/ChatSession"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Unknown chat mode",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
                                         }
                                     }
                                 }

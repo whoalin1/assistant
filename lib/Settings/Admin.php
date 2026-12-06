@@ -9,6 +9,7 @@ namespace OCA\Assistant\Settings;
 
 use OCA\Assistant\AppInfo\Application;
 use OCA\Assistant\Service\AgentSkillsService;
+use OCA\Assistant\Service\ChatService;
 use OCA\Assistant\Service\McpServersService;
 use OCA\Assistant\TaskProcessing\TextToStickerTaskType;
 use OCP\AppFramework\Http\TemplateResponse;
@@ -92,6 +93,7 @@ class Admin implements ISettings {
 			'global_skills_admin_uid' => $globalSkillsConfig['admin_uid'],
 			'global_skills_path' => $globalSkillsConfig['path'],
 			'mcp_user_servers_enabled' => $this->mcpServersService->isEnabled(),
+			'chat_mode_switch_enabled' => $this->appConfig->getValueString(Application::APP_ID, ChatService::CHAT_MODE_SWITCH_ENABLED_KEY, '1', lazy: true) === '1',
 		];
 		$this->initialStateService->provideInitialState('admin-config', $adminConfig);
 
